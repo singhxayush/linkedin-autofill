@@ -1,0 +1,22 @@
+{
+  "name": "linkedin-autofill-pro",
+  "version": "1.0.0",
+  "description": "Smart autofill for LinkedIn job applications with pattern learning",
+  "scripts": {
+    "dev": "node dev-reload.js",
+    "dev:fast": "node dev-reload.js --fast",
+    "dev:verbose": "node dev-reload.js --verbose",
+    "setup-check": "node setup-check.js"
+  },
+  "devDependencies": {
+    "chokidar": "^3.5.3"
+  },
+  "keywords": [
+    "chrome",
+    "extension",
+    "linkedin",
+    "autofill"
+  ],
+  "author": "",
+  "license": "MIT"
+}

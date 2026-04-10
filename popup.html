@@ -1,0 +1,160 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        width: 260px;
+        background: #0a0a0f;
+        color: #e8e8f0;
+        font-family: "Courier New", monospace;
+        padding: 0;
+      }
+      .header {
+        background: linear-gradient(135deg, #00c878, #00a0ff);
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo {
+        font-size: 20px;
+      }
+      .title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #000;
+        letter-spacing: 1px;
+      }
+      .subtitle {
+        font-size: 10px;
+        color: rgba(0, 0, 0, 0.6);
+      }
+      .body {
+        padding: 12px;
+      }
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #1a1a2e;
+      }
+      .toggle-label {
+        font-size: 11px;
+        color: #aaa;
+      }
+      .toggle {
+        width: 36px;
+        height: 18px;
+        background: #333;
+        border-radius: 9px;
+        cursor: pointer;
+        position: relative;
+        transition: background 0.2s;
+        border: none;
+      }
+      .toggle.on {
+        background: #00c878;
+      }
+      .toggle::after {
+        content: "";
+        position: absolute;
+        width: 14px;
+        height: 14px;
+        background: white;
+        border-radius: 50%;
+        top: 2px;
+        left: 2px;
+        transition: left 0.2s;
+      }
+      .toggle.on::after {
+        left: 20px;
+      }
+      .btn {
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        background: transparent;
+        border: 1px solid #00c878;
+        color: #00c878;
+        font-family: "Courier New", monospace;
+        font-size: 11px;
+        letter-spacing: 1px;
+        cursor: pointer;
+        border-radius: 3px;
+        transition: all 0.2s;
+        text-transform: uppercase;
+      }
+      .btn:hover {
+        background: #00c878;
+        color: #000;
+      }
+      .btn.secondary {
+        border-color: #00a0ff;
+        color: #00a0ff;
+        margin-top: 6px;
+      }
+      .btn.secondary:hover {
+        background: #00a0ff;
+        color: #000;
+      }
+      .status {
+        font-size: 10px;
+        color: #555;
+        text-align: center;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid #1a1a2e;
+      }
+      .status span {
+        color: #00c878;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="logo">⚡</div>
+      <div>
+        <div class="title">AUTOFILL PRO</div>
+        <div class="subtitle">LinkedIn Smart Filler</div>
+      </div>
+    </div>
+    <div class="body">
+      <div class="toggle-row">
+        <span class="toggle-label">Auto-Fill Active</span>
+        <button class="toggle" id="toggleAutoFill"></button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Auto-Record Unknown Fields</span>
+        <button class="toggle" id="toggleRecord"></button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Highlight Filled Fields</span>
+        <button class="toggle" id="toggleHighlight"></button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Auto-Navigate & Submit</span>
+        <button class="toggle" id="toggleAutoNavigate"></button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Auto-Switch to Next Job</span>
+        <button class="toggle" id="toggleAutoSwitch"></button>
+      </div>
+
+      <button class="btn" id="fillNow">▶ Fill Current Page Now</button>
+      <button class="btn secondary" id="openDashboard">⚙ Open Dashboard</button>
+
+      <div class="status" id="status">
+        Fields loaded: <span id="fieldCount">—</span>
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AutoFill Pro — Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07070d;
+        --bg2: #0d0d1a;
+        --bg3: #111122;
+        --border: #1e1e35;
+        --border2: #2a2a45;
+        --green: #00e58a;
+        --green-dim: rgba(0, 229, 138, 0.12);
+        --blue: #4d9eff;
+        --blue-dim: rgba(77, 158, 255, 0.12);
+        --amber: #ffb830;
+        --amber-dim: rgba(255, 184, 48, 0.12);
+        --red: #ff4d6a;
+        --red-dim: rgba(255, 77, 106, 0.1);
+        --text: #d8d8f0;
+        --text2: #8888aa;
+        --text3: #4a4a6a;
+        --mono: "Space Mono", monospace;
+        --sans: "DM Sans", sans-serif;
+        --radius: 8px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── Layout ── */
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      .sidebar {
+        width: 220px;
+        min-height: 100vh;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+      }
+
+      .main {
+        margin-left: 220px;
+        flex: 1;
+        padding: 32px;
+        max-width: 1100px;
+      }
+
+      /* ── Sidebar ── */
+      .logo {
+        padding: 20px 18px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+      .logo-mark {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--green);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+      }
+      .logo-sub {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+
+      .nav {
+        padding: 12px 0;
+        flex: 1;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 18px;
+        font-size: 13px;
+        color: var(--text2);
+        cursor: pointer;
+        border-left: 2px solid transparent;
+        transition: all 0.15s;
+        font-weight: 500;
+      }
+      .nav-item:hover {
+        color: var(--text);
+        background: var(--bg3);
+      }
+      .nav-item.active {
+        color: var(--green);
+        border-left-color: var(--green);
+        background: var(--green-dim);
+      }
+      .nav-icon {
+        font-size: 15px;
+        width: 20px;
+        text-align: center;
+      }
+
+      .nav-badge {
+        margin-left: auto;
+        background: var(--amber);
+        color: #000;
+        font-size: 9px;
+        font-weight: 700;
+        padding: 1px 5px;
+        border-radius: 8px;
+        font-family: var(--mono);
+      }
+
+      .sidebar-footer {
+        padding: 14px 18px;
+        border-top: 1px solid var(--border);
+      }
+      .fill-btn {
+        width: 100%;
+        padding: 9px;
+        background: var(--green);
+        color: #000;
+        border: none;
+        border-radius: var(--radius);
+        font-family: var(--mono);
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        text-transform: uppercase;
+      }
+      .fill-btn:hover {
+        opacity: 0.85;
+      }
+
+      /* ── Sections ── */
+      .section {
+        display: none;
+      }
+      .section.active {
+        display: block;
+      }
+
+      /* ── Page Header ── */
+      .page-header {
+        margin-bottom: 28px;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+      .page-title {
+        font-family: var(--mono);
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.5px;
+      }
+      .page-title span {
+        color: var(--green);
+      }
+      .page-sub {
+        font-size: 13px;
+        color: var(--text2);
+        margin-top: 4px;
+      }
+
+      /* ── Cards ── */
+      .card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-bottom: 16px;
+        transition: border-color 0.2s;
+      }
+      .card:hover {
+        border-color: var(--border2);
+      }
+      .card.expanded {
+        border-color: var(--border2);
+      }
+
+      /* ── Field Card ── */
+      .field-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-bottom: 10px;
+        overflow: hidden;
+        transition: border-color 0.2s;
+      }
+      .field-card:hover {
+        border-color: var(--border2);
+      }
+      .field-card.has-value {
+        border-left: 3px solid var(--green);
+      }
+      .field-card.no-value {
+        border-left: 3px solid var(--border);
+      }
+
+      .field-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .field-label {
+        flex: 1;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .field-value-preview {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--green);
+        background: var(--green-dim);
+        padding: 3px 8px;
+        border-radius: 4px;
+        max-width: 160px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .field-empty {
+        font-size: 11px;
+        color: var(--text3);
+        font-style: italic;
+      }
+      .field-type-tag {
+        font-family: var(--mono);
+        font-size: 9px;
+        color: var(--blue);
+        background: var(--blue-dim);
+        padding: 2px 6px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      .chevron {
+        font-size: 10px;
+        color: var(--text3);
+        transition: transform 0.2s;
+      }
+      .field-card.expanded .chevron {
+        transform: rotate(180deg);
+      }
+
+      .field-body {
+        display: none;
+        padding: 0 16px 16px;
+        border-top: 1px solid var(--border);
+        padding-top: 14px;
+      }
+      .field-card.expanded .field-body {
+        display: block;
+      }
+
+      /* ── Form Controls ── */
+      label.form-label {
+        display: block;
+        font-size: 11px;
+        color: var(--text2);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-family: var(--mono);
+        margin-bottom: 6px;
+        margin-top: 14px;
+      }
+      label.form-label:first-child {
+        margin-top: 0;
+      }
+
+      input.field-input,
+      select.field-select {
+        width: 100%;
+        background: var(--bg);
+        border: 1px solid var(--border2);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 13px;
+        padding: 9px 12px;
+        border-radius: 5px;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      input.field-input:focus,
+      select.field-select:focus {
+        border-color: var(--green);
+        box-shadow: 0 0 0 3px var(--green-dim);
+      }
+      select.field-select {
+        cursor: pointer;
+      }
+
+      /* ── Keywords ── */
+      .keywords-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .keyword-tag {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--text2);
+      }
+      .keyword-remove {
+        cursor: pointer;
+        color: var(--text3);
+        font-size: 12px;
+        line-height: 1;
+        transition: color 0.15s;
+        background: none;
+        border: none;
+      }
+      .keyword-remove:hover {
+        color: var(--red);
+      }
+
+      .keyword-add-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .keyword-add-row input {
+        flex: 1;
+        background: var(--bg);
+        border: 1px dashed var(--border2);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 6px 10px;
+        border-radius: 5px;
+        outline: none;
+      }
+      .keyword-add-row input:focus {
+        border-color: var(--green);
+        border-style: solid;
+      }
+      .keyword-add-row button {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 6px 12px;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .keyword-add-row button:hover {
+        background: var(--green-dim);
+        border-color: var(--green);
+      }
+
+      /* ── Action Buttons ── */
+      .action-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .btn-save {
+        padding: 8px 16px;
+        background: var(--green);
+        color: #000;
+        border: none;
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        cursor: pointer;
+        transition: opacity 0.15s;
+      }
+      .btn-save:hover {
+        opacity: 0.85;
+      }
+      .btn-del {
+        padding: 8px 14px;
+        background: transparent;
+        color: var(--red);
+        border: 1px solid rgba(255, 77, 106, 0.3);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn-del:hover {
+        background: var(--red-dim);
+        border-color: var(--red);
+      }
+
+      /* ── Add Field ── */
+      .add-field-btn {
+        width: 100%;
+        padding: 12px;
+        background: transparent;
+        border: 1px dashed var(--border2);
+        color: var(--text3);
+        border-radius: var(--radius);
+        font-family: var(--mono);
+        font-size: 11px;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 8px;
+      }
+      .add-field-btn:hover {
+        border-color: var(--green);
+        color: var(--green);
+        background: var(--green-dim);
+      }
+
+      /* ── Unknown Fields Tab ── */
+      .unknown-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--amber);
+        border-radius: var(--radius);
+        padding: 16px;
+        margin-bottom: 10px;
+      }
+      .unknown-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .unknown-value {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--amber);
+        margin-bottom: 10px;
+      }
+      .unknown-time {
+        font-size: 10px;
+        color: var(--text3);
+        margin-bottom: 12px;
+      }
+      .unknown-actions {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .btn-adopt {
+        padding: 7px 14px;
+        background: var(--green-dim);
+        color: var(--green);
+        border: 1px solid rgba(0, 229, 138, 0.3);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn-adopt:hover {
+        background: var(--green);
+        color: #000;
+      }
+      .btn-dismiss {
+        padding: 7px 14px;
+        background: transparent;
+        color: var(--text3);
+        border: 1px solid var(--border2);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .btn-dismiss:hover {
+        color: var(--red);
+        border-color: var(--red);
+      }
+
+      /* ── Stats ── */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .stat-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .stat-num {
+        font-family: var(--mono);
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--green);
+        line-height: 1;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--text2);
+        margin-top: 4px;
+      }
+
+      /* ── Search ── */
+      .search-bar {
+        width: 100%;
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        color: var(--text);
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 10px 14px;
+        border-radius: var(--radius);
+        outline: none;
+        margin-bottom: 16px;
+        transition: border-color 0.2s;
+      }
+      .search-bar:focus {
+        border-color: var(--green);
+      }
+
+      /* ── Empty State ── */
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text3);
+        font-family: var(--mono);
+        font-size: 12px;
+      }
+      .empty-icon {
+        font-size: 40px;
+        margin-bottom: 12px;
+      }
+
+      /* ── Toast ── */
+      .toast {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: var(--bg3);
+        border: 1px solid var(--green);
+        color: var(--green);
+        font-family: var(--mono);
+        font-size: 11px;
+        padding: 10px 16px;
+        border-radius: 6px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        animation: toastIn 0.3s ease;
+        display: none;
+      }
+      @keyframes toastIn {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      /* ── Import/Export ── */
+      .io-row {
+        display: flex;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      .btn-io {
+        flex: 1;
+        padding: 10px;
+        background: transparent;
+        border: 1px solid var(--border2);
+        color: var(--text2);
+        border-radius: 5px;
+        font-family: var(--mono);
+        font-size: 10px;
+        cursor: pointer;
+        transition: all 0.15s;
+        letter-spacing: 0.5px;
+      }
+      .btn-io:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+        background: var(--blue-dim);
+      }
+
+      /* ── Category Filter ── */
+      .filter-row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 14px;
+        flex-wrap: wrap;
+      }
+      .filter-chip {
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-family: var(--mono);
+        font-size: 10px;
+        cursor: pointer;
+        border: 1px solid var(--border2);
+        color: var(--text3);
+        background: transparent;
+        transition: all 0.15s;
+      }
+      .filter-chip:hover {
+        color: var(--text2);
+        border-color: var(--text3);
+      }
+      .filter-chip.active {
+        background: var(--green-dim);
+        border-color: var(--green);
+        color: var(--green);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border2);
+        border-radius: 2px;
+      }
+
+      @media (max-width: 700px) {
+        .sidebar {
+          display: none;
+        }
+        .main {
+          margin-left: 0;
+          padding: 16px;
+        }
+        .stats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <div class="logo-mark">⚡ AutoFill Pro</div>
+          <div class="logo-sub">LinkedIn Smart Filler</div>
+        </div>
+        <nav class="nav">
+          <div class="nav-item active" data-section="fields">
+            <span class="nav-icon">🗂</span> My Fields
+          </div>
+          <div class="nav-item" data-section="unknown">
+            <span class="nav-icon">🔔</span> Unknown Fields
+            <span class="nav-badge" id="unknownBadge" style="display: none"
+              >0</span
+            >
+          </div>
+          <div class="nav-item" data-section="settings">
+            <span class="nav-icon">⚙️</span> Settings
+          </div>
+          <div class="nav-item" data-section="about">
+            <span class="nav-icon">📖</span> How It Works
+          </div>
+        </nav>
+        <div class="sidebar-footer">
+          <button class="fill-btn" id="triggerFill">▶ Fill Active Tab</button>
+        </div>
+      </aside>
+
+      <!-- Main -->
+      <main class="main">
+        <!-- ── Fields Section ── -->
+        <section class="section active" id="section-fields">
+          <div class="page-header">
+            <div>
+              <div class="page-title">My <span>Fields</span></div>
+              <div class="page-sub">
+                Define values and matching keywords for each field
+              </div>
+            </div>
+            <button class="btn-save" id="addNewField" style="font-size: 11px">
+              + Add Field
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-num" id="stat-total">0</div>
+              <div class="stat-label">Total Fields</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="stat-filled">0</div>
+              <div class="stat-label">With Values</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num" id="stat-empty">0</div>
+              <div class="stat-label">Empty</div>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            class="search-bar"
+            id="fieldSearch"
+            placeholder="Search fields or keywords..."
+          />
+
+          <div class="filter-row" id="filterRow">
+            <button class="filter-chip active" data-filter="all">All</button>
+            <button class="filter-chip" data-filter="has-value">Filled</button>
+            <button class="filter-chip" data-filter="no-value">Empty</button>
+          </div>
+
+          <div id="fieldsContainer"></div>
+          <button class="add-field-btn" id="addFieldBottom">
+            + Add New Field
+          </button>
+        </section>
+
+        <!-- ── Unknown Fields Section ── -->
+        <section class="section" id="section-unknown">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Unknown <span>Fields</span></div>
+              <div class="page-sub">
+                Fields you filled manually — adopt them to autofill next time
+              </div>
+            </div>
+            <button class="btn-del" id="clearAllUnknown">Clear All</button>
+          </div>
+          <div id="unknownContainer">
+            <div class="empty-state">
+              <div class="empty-icon">🎉</div>
+              No unknown fields recorded yet.<br />They'll appear when you fill
+              a field the extension doesn't recognize.
+            </div>
+          </div>
+        </section>
+
+        <!-- ── Settings Section ── -->
+        <section class="section" id="section-settings">
+          <div class="page-header">
+            <div>
+              <div class="page-title">Set<span>tings</span></div>
+              <div class="page-sub">Configure how AutoFill Pro behaves</div>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display: flex; flex-direction: column; gap: 18px">
+              <div class="toggle-setting" data-key="autoFillEnabled">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600">
+                      Auto-Fill on Page Load
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 2px;
+                      "
+                    >
+                      Automatically fill known fields when a form appears
+                    </div>
+                  </div>
+                  <div class="setting-toggle"></div>
+                </div>
+              </div>
+              <div class="toggle-setting" data-key="autoRecordEnabled">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600">
+                      Auto-Record Unknown Fields
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 2px;
+                      "
+                    >
+                      When you manually fill an unknown field, save it for
+                      review
+                    </div>
+                  </div>
+                  <div class="setting-toggle"></div>
+                </div>
+              </div>
+              <div class="toggle-setting" data-key="highlightFilled">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600">
+                      Highlight Filled Fields
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 2px;
+                      "
+                    >
+                      Show a green border on auto-filled fields
+                    </div>
+                  </div>
+                  <div class="setting-toggle"></div>
+                </div>
+              </div>
+              <div class="toggle-setting" data-key="autoNavigateEnabled">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600">
+                      Auto-Navigate & Submit
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 2px;
+                      "
+                    >
+                      Automatically click "Next" buttons and submit forms when
+                      ready
+                    </div>
+                  </div>
+                  <div class="setting-toggle"></div>
+                </div>
+              </div>
+              <div class="toggle-setting" data-key="autoSwitchToNextJob">
+                <div
+                  style="
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                  "
+                >
+                  <div>
+                    <div style="font-size: 14px; font-weight: 600">
+                      Auto-Switch to Next Job
+                    </div>
+                    <div
+                      style="
+                        font-size: 12px;
+                        color: var(--text2);
+                        margin-top: 2px;
+                      "
+                    >
+                      After applying, automatically find and apply to the next
+                      job
+                    </div>
+                  </div>
+                  <div class="setting-toggle"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: 20px">
+            <div style="font-size: 14px; font-weight: 600; margin-bottom: 4px">
+              Import / Export Profile
+            </div>
+            <div
+              style="font-size: 12px; color: var(--text2); margin-bottom: 12px"
+            >
+              Back up your field settings or move them to another browser
+            </div>
+            <div class="io-row">
+              <button class="btn-io" id="exportBtn">⬇ Export JSON</button>
+              <button class="btn-io" id="importBtn">⬆ Import JSON</button>
+              <input
+                type="file"
+                id="importFile"
+                accept=".json"
+                style="display: none"
+              />
+            </div>
+          </div>
+
+          <div
+            class="card"
+            style="margin-top: 20px; border-color: rgba(255, 77, 106, 0.3)"
+          >
+            <div
+              style="
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--red);
+                margin-bottom: 4px;
+              "
+            >
+              Danger Zone
+            </div>
+            <div
+              style="font-size: 12px; color: var(--text2); margin-bottom: 12px"
+            >
+              Reset all fields and settings to defaults
+            </div>
+            <button class="btn-del" id="resetAll">Reset Everything</button>
+          </div>
+        </section>
+
+        <!-- ── About Section ── -->
+        <section class="section" id="section-about">
+          <div class="page-header">
+            <div>
+              <div class="page-title">How It <span>Works</span></div>
+            </div>
+          </div>
+          <div
+            class="card"
+            style="line-height: 1.8; font-size: 13px; color: var(--text2)"
+          >
+            <div
+              style="
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+                margin-bottom: 12px;
+              "
+            >
+              🔍 Pattern Matching
+            </div>
+            <p>
+              When a LinkedIn application form opens, the extension scans every
+              input field and extract its label (from
+              <code
+                style="
+                  color: var(--blue);
+                  background: var(--blue-dim);
+                  padding: 1px 4px;
+                  border-radius: 3px;
+                "
+                >aria-label</code
+              >, associated
+              <code
+                style="
+                  color: var(--blue);
+                  background: var(--blue-dim);
+                  padding: 1px 4px;
+                  border-radius: 3px;
+                "
+                >&lt;label&gt;</code
+              >
+              tags, placeholders, and surrounding text).
+            </p>
+            <br />
+            <p>
+              It then compares the extracted label against your keyword lists
+              using a scoring algorithm — exact matches score 100, partial
+              contains score 70+, and word overlap gives partial credit.
+            </p>
+          </div>
+          <div
+            class="card"
+            style="
+              line-height: 1.8;
+              font-size: 13px;
+              color: var(--text2);
+              margin-top: 12px;
+            "
+          >
+            <div
+              style="
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+                margin-bottom: 12px;
+              "
+            >
+              📥 Auto-Recording
+            </div>
+            <p>
+              When you manually type into a field the extension
+              <em>doesn't recognize</em>, it watches for when you leave (blur)
+              the field, then saves the label + value to the
+              <strong style="color: var(--amber)">Unknown Fields</strong> tab.
+              You can then review, assign to an existing field, or create a new
+              field from it.
+            </p>
+          </div>
+          <div
+            class="card"
+            style="
+              line-height: 1.8;
+              font-size: 13px;
+              color: var(--text2);
+              margin-top: 12px;
+            "
+          >
+            <div
+              style="
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+                margin-bottom: 12px;
+              "
+            >
+              📋 Dropdowns
+            </div>
+            <p>
+              For native
+              <code
+                style="
+                  color: var(--blue);
+                  background: var(--blue-dim);
+                  padding: 1px 4px;
+                  border-radius: 3px;
+                "
+                >&lt;select&gt;</code
+              >
+              elements and LinkedIn's custom combobox dropdowns, the extension
+              tries to match your value by exact text, partial contains, or
+              numeric match (e.g. value "3" matches option "3 Years").
+            </p>
+          </div>
+          <div
+            class="card"
+            style="
+              line-height: 1.8;
+              font-size: 13px;
+              color: var(--text2);
+              margin-top: 12px;
+            "
+          >
+            <div
+              style="
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+                margin-bottom: 12px;
+              "
+            >
+              ⚡ React Compatibility
+            </div>
+            <p>
+              LinkedIn uses React under the hood. The extension uses the native
+              value setter + dispatches synthetic
+              <code
+                style="
+                  color: var(--blue);
+                  background: var(--blue-dim);
+                  padding: 1px 4px;
+                  border-radius: 3px;
+                "
+                >input</code
+              >,
+              <code
+                style="
+                  color: var(--blue);
+                  background: var(--blue-dim);
+                  padding: 1px 4px;
+                  border-radius: 3px;
+                "
+                >change</code
+              >, and
+              <code
+                style="
+                  color: var(--blue);
+                  background: var(--blue-dim);
+                  padding: 1px 4px;
+                  border-radius: 3px;
+                "
+                >blur</code
+              >
+              events to ensure React's state gets updated properly.
+            </p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <!-- Add/Edit Field Modal -->
+    <div
+      id="modal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+      "
+    >
+      <div
+        style="
+          background: var(--bg2);
+          border: 1px solid var(--border2);
+          border-radius: 12px;
+          padding: 28px;
+          width: 500px;
+          max-width: 95vw;
+          max-height: 90vh;
+          overflow-y: auto;
+        "
+      >
+        <div
+          style="
+            font-family: var(--mono);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--green);
+          "
+          id="modalTitle"
+        >
+          NEW FIELD
+        </div>
+        <label class="form-label">Field Label (display name)</label>
+        <input
+          type="text"
+          class="field-input"
+          id="modalLabel"
+          placeholder="e.g. Expected Salary"
+        />
+        <label class="form-label">Your Value</label>
+        <input
+          type="text"
+          class="field-input"
+          id="modalValue"
+          placeholder="What to fill in"
+        />
+        <label class="form-label">Input Type</label>
+        <select class="field-select" id="modalType">
+          <option value="text">Text</option>
+          <option value="number">Number</option>
+          <option value="select">Dropdown / Select</option>
+          <option value="email">Email</option>
+        </select>
+        <label class="form-label">Match Keywords (one per line)</label>
+        <textarea
+          class="field-input"
+          id="modalKeywords"
+          rows="5"
+          placeholder="expected ctc&#10;expected salary&#10;desired package"
+          style="resize: vertical; font-family: var(--mono); font-size: 12px"
+        ></textarea>
+        <div style="display: flex; gap: 8px; margin-top: 16px">
+          <button class="btn-save" id="modalSave">Save Field</button>
+          <button
+            class="btn-dismiss"
+            id="modalCancel"
+            style="
+              padding: 8px 14px;
+              background: transparent;
+              color: var(--text3);
+              border: 1px solid var(--border2);
+              border-radius: 5px;
+              font-family: var(--mono);
+              font-size: 10px;
+              cursor: pointer;
+            "
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="../defaults.js"></script>
+    <script src="dashboard.js"></script>
+  </body>
+</html>
